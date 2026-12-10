@@ -1,19 +1,103 @@
-.skill-item {
-  margin-bottom: 100px;
-}
-
-.skill-info {
+/* =========================
+   SKILL RING CARD
+========================= */
+.skill-card {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  color: rgb(234, 223, 223);
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-.skill-progress {
-  height: 24px;
-  border-radius: 50px;
-  background-color: #e9ecef;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 28px 20px 24px;
   overflow: hidden;
+  border: 1px solid #46386f;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #302456, #271d49);
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
+.skill-card::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  width: 190px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(0, 192, 255, 0.22), transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.skill-card:hover {
+  border-color: rgba(0, 192, 255, 0.5);
+  box-shadow: 0 20px 44px rgba(4, 10, 30, 0.45);
+  transform: translateY(-10px);
+}
+
+.skill-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+}
+
+.skill-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.skill-ring__track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.skill-ring__value {
+  filter: drop-shadow(0 0 6px rgba(0, 192, 255, 0.45));
+}
+
+.skill-ring__percent {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.skill-ring__percent small {
+  margin-left: 1px;
+  color: #00c0ff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.skill-card__name {
+  margin: 0;
+  color: #f8f5ff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575px) {
+  .skill-card {
+    padding: 24px 18px 20px;
+  }
+
+  .skill-ring {
+    width: 124px;
+    height: 124px;
+  }
+
+  .skill-ring__percent {
+    font-size: 1.55rem;
+  }
+}

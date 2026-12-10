@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Services.css";
 import { motion } from "motion/react";
+import { API_BASE_URL } from "@/lib/apiBase";
 
 // Animation for individual elements
 const fadeUp = {
@@ -30,6 +31,26 @@ const staggerContainer = {
 
 function Services() {
   const [ready, setReady] = useState(false);
+  const [servicesPage, setServicesPage] = useState(null);
+
+  useEffect(() => {
+    const fetchServicesPage = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/home-page`);
+
+        if (!res.ok) {
+          throw new Error("Could not load Services page content");
+        }
+
+        const data = await res.json();
+        setServicesPage(data.servicesPage ?? null);
+      } catch (error) {
+        console.error("Error loading Services page:", error);
+      }
+    };
+
+    fetchServicesPage();
+  }, []);
   return (
     <>
       {/* Services Heading */}
@@ -44,8 +65,13 @@ function Services() {
         whileTap={ready ? { y: -12 } : undefined}
         transition={{ duration: 0.5 }}
       >
-        <h4 style={{ color: "#00c0ff" }}>Services</h4>
-        <h1 className="section-title">What I Do for My Clients</h1>
+        <h4 style={{ color: "#00c0ff" }}>
+          {servicesPage?.heading ?? "Services"}
+        </h4>
+
+        <h1 className="section-title">
+          {servicesPage?.title ?? "What I Do for My Clients"}
+        </h1>
       </motion.div>
 
       {/* Services Cards */}
@@ -84,12 +110,10 @@ function Services() {
                   <path d="m383.601562.300781h-333.601562c-27.609375.007813-49.9882812 22.390625-50 50v244.199219c.0117188 27.609375 22.390625 49.988281 50 50h156.800781v65.800781h-72.601562c-5.523438 0-10 4.476563-10 10 0 5.523438 4.476562 10 10 10h170c5.523437 0 10-4.476562 10-10 0-5.523437-4.476563-10-10-10h-77.398438v-65.800781h156.800781c27.609376-.011719 49.988282-22.390625 50-50v-244.199219c-.011718-27.609375-22.390624-49.992187-50-50zm30 294.199219c-.050781 16.546875-13.453124 29.953125-30 30h-333.601562c-16.546875-.046875-29.953125-13.453125-30-30v-244.199219c.046875-16.550781 13.453125-29.953125 30-30h333.699219c16.550781.046875 29.953125 13.449219 30 30v244.199219zm0 0"></path>
                 </svg>
               </div>
-              <h2>Web Design</h2>
+              <h2>{servicesPage?.cards?.[0]?.title ?? "web Design"}</h2>
               <p>
-                I design clean, responsive websites that help businesses present
-                themselves professionally online. I focus on clear layouts, easy
-                navigation, and designs that work smoothly on phones, tablets,
-                and computers.
+                {servicesPage?.cards?.[0]?.description ??
+                  "I design clean, responsive websites that help businesses present themselves professionally online. I focus on clear layouts, easy navigation, and designs that work smoothly on phones, tablets, and computers."}
               </p>
             </motion.div>
           </div>
@@ -120,11 +144,10 @@ function Services() {
                   </g>
                 </svg>
               </div>
-              <h2>Graphic Design</h2>
+              <h2>{servicesPage?.cards?.[1]?.title ?? "Graphic Design"}</h2>
               <p>
-                I create clear, eye-catching graphics that help your brand
-                communicate with clients. I focus on thoughtful layouts,
-                consistent colors, and designs suited to your needs.
+                {servicesPage?.cards?.[1]?.description ??
+                  "I create clear, eye-catching graphics that help your brand communicate with clients. I focus on thoughtful layouts, consistent colors, and designs suited to your needs."}
               </p>
             </motion.div>
           </div>
@@ -163,10 +186,10 @@ function Services() {
                   </g>
                 </svg>
               </div>
-              <h2>Digital Marketing</h2>
+              <h2>{servicesPage?.cards?.[2]?.title ?? "Digital Marketing"}</h2>
               <p>
-                I help businesses promote their products and services online
-                with clear, engaging content and a consistent brand presence.
+                {servicesPage?.cards?.[2]?.description ??
+                  "I help businesses promote their products and services online with clear, engaging content and a consistent brand presence."}
               </p>
             </motion.div>
           </div>
@@ -200,11 +223,10 @@ function Services() {
                   <path d="m200 246.730469c-25.808594 0-46.730469-20.921875-46.730469-46.730469s20.921875-46.730469 46.730469-46.730469 46.730469 20.921875 46.730469 46.730469c-.027344 25.796875-20.933594 46.703125-46.730469 46.730469zm0-73.460938c-14.765625 0-26.730469 11.964844-26.730469 26.730469s11.964844 26.730469 26.730469 26.730469 26.730469-11.964844 26.730469-26.730469c-.015625-14.757812-11.972657-26.714844-26.730469-26.730469zm0 0"></path>
                 </svg>
               </div>
-              <h2>Photography</h2>
+              <h2>{servicesPage?.cards?.[3]?.title ?? "Photography"}</h2>
               <p>
-                I capture polished photos that help people, products, and brands
-                make a strong impression. I focus on thoughtful composition,
-                lighting, and edits that fit the intended use.
+                {servicesPage?.cards?.[3]?.description ??
+                  "I capture polished photos that help people, products, and brands make a strong impression. I focus on thoughtful composition, lighting, and edits that fit the intended use."}
               </p>
             </motion.div>
           </div>
@@ -249,11 +271,10 @@ function Services() {
                   <path d="m454.300781 349.648438c.011719-43.453126-28.035156-81.945313-69.402343-95.25-41.371094-13.304688-86.597657 1.621093-111.917969 36.9375-25.320312 35.316406-24.945313 82.941406.933593 117.851562 25.875 34.910156 71.332032 49.121094 112.488282 35.164062l49.699218 8.699219c.5625.078125 1.128907.113281 1.699219.097657 3.34375-.019532 6.460938-1.707032 8.304688-4.496094 1.847656-2.789063 2.183593-6.316406.894531-9.402344l-12.597656-29.699219c5.433594-7.152343 9.839844-15.027343 13.097656-23.402343 4.496094-11.644532 6.800781-24.015626 6.800781-36.5zm-25.5 29.101562c-3.261719 8.261719-7.855469 15.929688-13.601562 22.699219-2.488281 2.871093-3.109375 6.914062-1.597657 10.402343l7.800782 18.296876-34.101563-6c-.5625-.082032-1.132812-.113282-1.699219-.097657-1.195312-.003906-2.378906.199219-3.5.597657-32.777343 12.148437-69.648437 1.601562-91.046874-26.039063-21.398438-27.640625-22.371094-65.972656-2.402344-94.664063 19.96875-28.691406 56.253906-41.09375 89.605468-30.625 33.351563 10.464844 56.046876 41.375 56.042969 76.328126.03125 9.964843-1.832031 19.839843-5.5 29.101562zm0 0"></path>
                 </svg>
               </div>
-              <h2>Consultancy</h2>
+              <h2>{servicesPage?.cards?.[4]?.title ?? "Consultancy"}</h2>
               <p>
-                I help clients plan their websites and digital projects by
-                discussing their goals, reviewing their ideas, and recommending
-                practical next steps.
+                {servicesPage?.cards?.[4]?.description ??
+                  "I help clients plan their websites and digital projects by discussing their goals, reviewing their ideas, and recommending practical next steps."}
               </p>
             </motion.div>
           </div>
@@ -289,12 +310,10 @@ function Services() {
                   </g>
                 </svg>
               </div>
-              <h2>Web Development</h2>
+              <h2>{servicesPage?.cards?.[5]?.title ?? "web development"}</h2>
               <p>
-                build responsive websites that work smoothly across phones,
-                tablets, and computers. I focus on clean layouts, easy
-                navigation, and reliable functionality to help bring your ideas
-                online.
+                {servicesPage?.cards?.[5]?.description ??
+                  "I design clean, responsive websites that help businesses present themselves professionally online. I focus on clear layouts, easy navigation, and designs that work smoothly on phones, tablets, and computers."}
               </p>
             </motion.div>
           </div>
@@ -313,8 +332,13 @@ function Services() {
         transition={{ duration: 0.5 }}
         whileTap={ready ? { y: -12 } : undefined}
       >
-        <h4 style={{ color: "#00c0ff" }}>Experience</h4>
-        <h1 className="section-title">I Worked for Some Companies</h1>
+        <h4 style={{ color: "#00c0ff" }}>
+          {servicesPage?.experienceHeading ?? "Experience"}
+        </h4>
+
+        <h1 className="section-title">
+          {servicesPage?.experienceTitle ?? "I Worked for Some Companies"}
+        </h1>
       </motion.div>
 
       {/* Experience and Education */}
@@ -338,23 +362,38 @@ function Services() {
             <h2 className="mb-4">Experience</h2>
 
             <motion.div className="timeline-item" variants={fadeUp}>
-              <h3>Frontend Web Developer</h3>
+              <h3>
+                {servicesPage?.experienceItems?.[0]?.title ??
+                  "Frontend Web Developer"}
+              </h3>
               <p className="text-white-50">
-                Devicon Software House | 22, Sept, 2023 - 2, June, 2024
+                {servicesPage?.experienceItems?.[0]?.organization ??
+                  "Devicon Software House"}
+                {" | "}
+                {servicesPage?.experienceItems?.[0]?.period ??
+                  "22, Sept, 2023 - 2, June, 2024"}
               </p>
               <p className="text-white-50">
-                Doing my job as a frontend developer in React Js in Devicon
-                Software House.
+                {servicesPage?.experienceItems?.[0]?.description ??
+                  "Doing my job as a frontend developer in React Js in Devicon Software House."}
               </p>
             </motion.div>
 
             <motion.div className="timeline-item" variants={fadeUp}>
-              <h3>MERN Developer</h3>
+              <h3>
+                {servicesPage?.experienceItems?.[1]?.title ??
+                  "Frontend Web Developer"}
+              </h3>
               <p className="text-white-50">
-                Uni Web Solutions | 31, October, 2026 - currently Working
+                {servicesPage?.experienceItems?.[1]?.organization ??
+                  "Devicon Software House"}
+                {" | "}
+                {servicesPage?.experienceItems?.[1]?.period ??
+                  "22, Sept, 2023 - 2, June, 2024"}
               </p>
               <p className="text-white-50">
-                Doing job as a MERN Stack Developer in Uni-Web Solutions.
+                {servicesPage?.experienceItems?.[1]?.description ??
+                  "Doing my job as a frontend developer in React Js in Devicon Software House."}
               </p>
             </motion.div>
           </motion.div>
@@ -364,28 +403,45 @@ function Services() {
             className="col-12 col-lg-6 text-center text-lg-start"
             variants={staggerContainer}
           >
-            <h2 className="mb-4">Education</h2>
+            <h2 className="mb-4">
+              {servicesPage?.educationHeading ?? "Education"}
+            </h2>
 
             <motion.div className="timeline-item" variants={fadeUp}>
-              <h3>BS Computer Science</h3>
+              <h3>
+                {servicesPage?.educationItems?.[0]?.title ??
+                  "BS Computer Science"}
+              </h3>
+
               <p className="text-white-50">
-                Khwaja Fareed University of Engineering and IT | 2020–2024
+                {servicesPage?.educationItems?.[0]?.organization ??
+                  "Khwaja Fareed University of Engineering and IT"}
+                {" | "}
+                {servicesPage?.educationItems?.[0]?.period ?? "2020–2024"}
               </p>
+
               <p className="text-white-50">
-                Web Programming, Java (OOP), C++, C# and many other programming
-                languages. Last semester completed my Final Year Project (Loan
-                Approval Prediction Portal Using AI).
+                {servicesPage?.educationItems?.[0]?.description ??
+                  "Web Programming, Java (OOP), C++, C# and many other programming languages. Last semester completed my Final Year Project (Loan Approval Prediction Portal Using AI)."}
               </p>
             </motion.div>
 
             <motion.div className="timeline-item" variants={fadeUp}>
-              <h3>FSc (Pre-Engineering)</h3>
+              <h3>
+                {servicesPage?.educationItems?.[1]?.title ??
+                  "FSc (Pre-Engineering)"}
+              </h3>
+
               <p className="text-white-50">
-                Govt. Postgraduate (Boys) College, Muzaffargarh | 2018–2020
+                {servicesPage?.educationItems?.[1]?.organization ??
+                  "Govt. Postgraduate (Boys) College, Muzaffargarh"}
+                {" | "}
+                {servicesPage?.educationItems?.[1]?.period ?? "2018–2020"}
               </p>
+
               <p className="text-white-50">
-                My major subjects in Pre-Engineering are Mathematics, Chemistry,
-                and Physics.
+                {servicesPage?.educationItems?.[1]?.description ??
+                  "My major subjects in Pre-Engineering are Mathematics, Chemistry, and Physics."}
               </p>
             </motion.div>
           </motion.div>

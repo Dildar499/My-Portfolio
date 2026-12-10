@@ -1,70 +1,161 @@
-# Getting Started with Create React App
+# Dildar Hussain — Full-Stack Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A personal portfolio website with a public-facing React site and a private admin
+dashboard used to manage the content.
 
-## Available Scripts
+- **Public site:** home, about, skills, projects, project details, services, blogs, blog details, contact.
+- **Admin dashboard:** login, overview, home editor, skills manager, services manager, projects manager, blogs manager, messages, settings.
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+**Frontend**
+- React 19 + Vite
+- React Router
+- Framer Motion / Motion
+- Tailwind CSS 4 + Bootstrap
+- Font Awesome + Lucide icons
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Backend**
+- Node.js + Express 5
+- MongoDB + Mongoose
+- JWT authentication
+- bcryptjs password hashing
+- dotenv + CORS
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Folder Structure
 
-### `npm test`
+```
+portfolio/
+├── src/                    # React frontend
+│   ├── components/         # Shared public components
+│   ├── dashboard/          # Admin dashboard (layout, pages, services)
+│   ├── screens/            # Public pages
+│   ├── lib/                # Shared helpers (API base URL, utils)
+│   ├── App.jsx
+│   └── main.jsx
+├── public/                 # Static images, CV, favicon
+├── backend/                # Express API
+│   ├── config/             # DB connection + admin seed
+│   ├── controller/         # Route handlers
+│   ├── middleware/         # JWT auth middleware
+│   ├── models/             # Mongoose models
+│   ├── routes/             # API routes
+│   ├── scripts/            # Admin password reset helper
+│   └── server.js
+├── .env.example            # Frontend environment template
+├── backend/.env.example    # Backend environment template
+└── README.md
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Environment Setup
 
-### `npm run build`
+Environment files are **not** committed. Use the example files as templates.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Backend
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+cd backend
+cp .env.example .env
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Fill in `backend/.env`:
 
-### `npm run eject`
+| Variable | Description |
+|---|---|
+| `PORT` | API port (default `5000`) |
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET` | Long random string, at least 32 characters |
+| `ADMIN_NAME` | Display name for the first admin |
+| `ADMIN_EMAIL` | Login email for the first admin |
+| `ADMIN_PASSWORD` | Strong password for the first admin (min 8 chars) |
+| `CLIENT_URL` | Allowed frontend origin(s), comma-separated |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Generate a strong `JWT_SECRET`, for example:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Frontend
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+cp .env.example .env
+```
 
-## Learn More
+`VITE_API_URL` is the full API base URL, including `/api`:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+VITE_API_URL=http://localhost:5000/api
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+> Anything prefixed with `VITE_` is bundled into the browser and is **public**.
+> Never put secrets, API keys, or passwords in a `VITE_` variable.
 
-### Code Splitting
+The frontend falls back to `http://localhost:5000/api` during local development,
+so `.env` is optional for dev but required for production builds.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Running Locally
 
-### Analyzing the Bundle Size
+Install dependencies once in each folder:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm install
+cd backend && npm install
+```
 
-### Making a Progressive Web App
+Start the backend (from `backend/`):
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm run dev
+```
 
-### Advanced Configuration
+Start the frontend (from the project root, in a second terminal):
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+npm run dev
+```
 
-### Deployment
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Creating the First Admin
 
-### `npm run build` fails to minify
+On the first backend start, if the `users` collection is empty, the server creates
+an admin using `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` from `backend/.env`.
+The password is hashed with bcrypt before it is stored.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Changing `ADMIN_PASSWORD` later does **not** update an existing admin. To rotate it:
+
+```bash
+cd backend
+npm run reset-admin
+```
+
+This reads the current `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `backend/.env` and
+updates (or creates) that admin user.
+
+## Build
+
+```bash
+npm run build
+```
+
+The production bundle is written to `dist/`. The `dist/` folder is build output and
+is intentionally ignored by git.
+
+## Deployment Notes
+
+- **Frontend (Vercel/Netlify):** build command `npm run build`, output directory `dist`.
+  Set `VITE_API_URL` to the deployed backend URL (for example
+  `https://your-api.example.com/api`).
+- **Backend (Render/Railway/Fly/etc.):** root directory `backend`, start command
+  `npm start`. Set all variables from `backend/.env.example`.
+- Set `CLIENT_URL` on the backend to your deployed frontend origin, e.g.
+  `https://your-portfolio.vercel.app`.
+
+## Security
+
+- Never commit `.env` files. Only `.env.example` files are public.
+- Rotate any secret that has ever been shared or committed.
+- The contact form (`POST /api/messages`) is the only public write endpoint.
+  All admin mutations and `GET /api/messages` require a valid JWT.

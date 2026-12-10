@@ -3,7 +3,9 @@
 ========================= */
 .navbar {
   overflow-x: clip;
+  
 }
+
 
 .navbar-brand {
   min-width: 0;

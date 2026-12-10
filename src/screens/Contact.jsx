@@ -1,7 +1,9 @@
 import "./Contact.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { BorderBeam } from "@/components/ui/border-beam";
+import { messagesApi } from "@/dashboard/services/api";
+import { API_BASE_URL } from "@/lib/apiBase";
 
 const fadeUp = {
   hidden: {
@@ -36,18 +38,70 @@ function Contact() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [email1, setEmail1] = useState("");
+  const [contact, setContact] = useState({
+  heading: "I Want To Hear From You",
+  address: "Azaan City, Sahiwal",
+  addressLink: "https://maps.app.goo.gl/aeCFerfHN9EBR9DeA",
+  email: "webtech754@gmail.com",
+  whatsapp: "+92-326650403-5",
+  whatsappLink: "https://wa.me/923266504035",
+});
 
-  const HandleForm = (e) => {
+useEffect(() => {
+  const fetchContact = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/home-page`);
+
+      if (!res.ok) {
+        throw new Error("Contact details load nahi ho sake");
+      }
+
+      const data = await res.json();
+
+      if (data.contact) {
+        setContact((currentContact) => ({
+          ...currentContact,
+          ...data.contact,
+        }));
+      }
+    } catch (error) {
+      console.log("Error fetching contact details:", error);
+    }
+  };
+
+  fetchContact();
+}, []);
+
+  const HandleForm = async (e) => {
     e.preventDefault();
 
-    setSuccess("Send Successfully");
+    setSubmitting(true);
+    setSubmitError("");
+    setSuccess("");
 
-    setText("");
-    setEmail("");
-    setPhone("");
-    setSubject("");
-    setMessage("");
+    try {
+      await messagesApi.send({
+        name: text,
+        email,
+        phone,
+        subject,
+        message,
+      });
+
+      setSuccess("Send Successfully");
+      setText("");
+      setEmail("");
+      setPhone("");
+      setSubject("");
+      setMessage("");
+    } catch (error) {
+      setSubmitError(error.message || "Message could not be sent.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -65,7 +119,7 @@ function Contact() {
         transition={{ duration: 0.5 }}
       >
         <h4 style={{ color: "#00c0ff" }}>Contact</h4>
-        <h1 className="section-title">I Want To Hear From You</h1>
+        <h1 className="section-title">{contact.heading}</h1>
       </motion.div>
 
       {/* Contact Section */}
@@ -105,11 +159,11 @@ function Contact() {
                   <h3>Address</h3>
                   <a
                     className="text-decoration-none text-secondary fs-5"
-                    href="https://maps.app.goo.gl/aeCFerfHN9EBR9DeA"
+                    href={contact.addressLink}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Azaan City, Sahiwal
+                    {contact.address}
                   </a>
                 </div>
               </motion.li>
@@ -133,9 +187,9 @@ function Contact() {
                   <h3>Email</h3>
                   <a
                     className="text-decoration-none text-secondary fs-5"
-                    href="mailto:webtech754@gmail.com"
+                    href={`mailto:${contact.email}`}
                   >
-                    webtech754@gmail.com
+                    {contact.email}
                   </a>
                 </div>
               </motion.li>
@@ -159,11 +213,11 @@ function Contact() {
                   <h3>WhatsApp</h3>
                   <a
                     className="text-decoration-none text-secondary fs-5"
-                    href="https://wa.me/923266504035"
+                    href={contact.whatsappLink}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    +92-326650403-5
+                    {contact.whatsapp}
                   </a>
                 </div>
               </motion.li>
@@ -229,13 +283,27 @@ function Contact() {
                 <button
                   type="submit"
                   className="btn input-fields button"
+                  disabled={submitting}
                   style={{
                     backgroundColor: success ? "green" : "",
                     color: "white",
                   }}
                 >
-                  {success ? "Message Send" : "Click to Send"}
+                  {submitting
+                    ? "Sending..."
+                    : success
+                      ? "Message Send"
+                      : "Click to Send"}
                 </button>
+
+                {submitError && (
+                  <p
+                    role="alert"
+                    style={{ color: "#ff8fa3", marginTop: 10, marginBottom: 0 }}
+                  >
+                    {submitError}
+                  </p>
+                )}
 
                 <BorderBeam
                   size={150}

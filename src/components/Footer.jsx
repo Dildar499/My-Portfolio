@@ -17,6 +17,7 @@ function Footer() {
           <Link to="/about" className="text-decoration-none text-light">About</Link>
           <Link to="/services" className="text-decoration-none text-light">Services</Link>
           <Link to="/skills" className="text-decoration-none text-light">Skills</Link>
+          <Link to="/projects" className="text-decoration-none text-light">Projects</Link>
           <Link to="/blogs" className="text-decoration-none text-light">Blogs</Link>
           <Link to="/contact" className="text-decoration-none text-light">Contact</Link>
         </nav>

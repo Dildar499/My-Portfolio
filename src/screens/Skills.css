@@ -1,0 +1,72 @@
+/* =========================
+   SKILLS SECTION
+========================= */
+.skills-section {
+  position: relative;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.skills-section::before,
+.skills-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+}
+
+.skills-section::before {
+  top: -40px;
+  left: -120px;
+  background: rgba(0, 192, 255, 0.12);
+}
+
+.skills-section::after {
+  right: -120px;
+  bottom: 40px;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.skills-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   SKILL GRID
+========================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+  align-items: stretch;
+}
+
+.skills-grid > * {
+  height: 100%;
+}
+
+.skills-empty {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  border: 1px dashed rgba(70, 56, 111, 0.9);
+  border-radius: 20px;
+  background: rgba(48, 36, 86, 0.4);
+  color: #c5bdd8;
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

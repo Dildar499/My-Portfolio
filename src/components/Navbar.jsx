@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AvatarCircles } from "./ui/avatar-circles";
@@ -16,24 +17,31 @@ function Navbar() {
   const closeMenu = () => {
     setIsOpen(false);
   };
+
   const avatars = [
     {
-      imageUrl: "/pic.png",
-      profileUrl: "/about",
+      imageUrl: "/pic5.jpg",
+      profileUrl: "/home",
     },
   ];
+
   return (
     <nav className="navbar navbar-expand-lg px-3 mb-sm-5">
       <div className="container-lg">
-        <Link
-          className="navbar-brand d-flex align-items-center gap-2 text-light"
-          to="/home"
-          aria-label="Home"
-          onClick={closeMenu}
-        >
+
+        {/* Brand */}
+        <div className="navbar-brand d-flex align-items-center gap-2 text-light">
           <AvatarCircles avatarUrls={avatars} className="me-2" />
-          <span className="brand-name">Dildar Hussain</span>
-        </Link>
+
+          <Link
+            className="text-light text-decoration-none"
+            to="/home"
+            aria-label="Home"
+            onClick={closeMenu}
+          >
+            <span className="brand-name">Dildar Hussain</span>
+          </Link>
+        </div>
 
         {/* Toggle Button */}
         <button
@@ -56,6 +64,7 @@ function Navbar() {
         >
           <div className="navbar-center-group d-lg-flex align-items-lg-center">
             <ul className="navbar-nav mx-lg-auto text-center text-lg-start">
+
               <li className="nav-item">
                 <Link className="nav-link text-light" to="/home" onClick={closeMenu}>
                   Home
@@ -71,6 +80,12 @@ function Navbar() {
               <li className="nav-item">
                 <Link className="nav-link text-light" to="/skills" onClick={closeMenu}>
                   Skills
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link className="nav-link text-light" to="/projects" onClick={closeMenu}>
+                  Projects
                 </Link>
               </li>
 
@@ -91,11 +106,14 @@ function Navbar() {
                   Contact
                 </Link>
               </li>
+
             </ul>
 
             <span className="nav-divider d-none d-lg-inline mx-3">|</span>
 
+            {/* Social Links */}
             <div className="navbar-socials d-flex justify-content-center justify-content-lg-start">
+
               <a
                 href="https://www.instagram.com/yoyochotenawab?hvrq=MWQzOWgwaG4zYjE2bw=="
                 target="_blank"
@@ -139,6 +157,7 @@ function Navbar() {
               >
                 <FontAwesomeIcon icon={faGithub} />
               </a>
+
             </div>
           </div>
         </div>

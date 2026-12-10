@@ -1,12 +1,76 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "./About.css";
-import { motion, useScopeMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import AnimatedCounter from "../components/AnimatedCounter";
 import { RippleButton } from "@/components/ui/ripple-button";
-import { useState } from "react";
+import { API_BASE_URL } from "@/lib/apiBase";
+import "./About.css";
+
+const defaultAbout = {
+  heading: "About Me",
+  titleLine1: "A Passionate Developer Who",
+  titleLine2: "Loves to Code",
+  image: "/pic.png",
+  imageAlt: "Dildar Hussain",
+  description:
+    "I’m Dildar Hussain, a Computer Science graduate from Khwaja Fareed University of Engineering and IT, where I studied from 2020 to 2024. I’m interested in frontend and software development, and I enjoy building responsive websites using JSON, CSS, JavaScript, React, and Bootstrap. I’m always learning and looking for opportunities to grow as a developer.",
+  details: [
+    { label: "Name", value: "Dildar Hussain" },
+    { label: "Email", value: "webtect754@gmail.com" },
+    { label: "Phone", value: "+92 326 650403 5" },
+    { label: "Address", value: "Azaan City, Sahiwal" },
+    { label: "Degree", value: "Bachelor's" },
+    { label: "Freelance", value: "Available" },
+  ],
+  buttonText: "Download CV",
+  cvLink: "/cv.pdf",
+  stats: [
+    { target: 50, suffix: "+", title: "Digital Products", compact: false },
+    { target: 60, suffix: "+", title: "Direct Clients", compact: false },
+    { target: 100, suffix: "+", title: "Total Projects", compact: true },
+    { target: 80, suffix: "+", title: "Awards Win", compact: false },
+  ],
+};
 
 function About() {
   const [ready, setReady] = useState(false);
+  const [about, setAbout] = useState(defaultAbout);
+
+  useEffect(() => {
+    const fetchAbout = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/home-page`);
+
+        if (!res.ok) {
+          throw new Error("Could not load About page content");
+        }
+
+        const data = await res.json();
+        const savedAbout = data.about ?? {};
+
+        setAbout({
+          ...defaultAbout,
+          ...savedAbout,
+          details: Array.isArray(savedAbout.details)
+            ? savedAbout.details
+            : defaultAbout.details,
+          stats: Array.isArray(savedAbout.stats)
+            ? savedAbout.stats
+            : defaultAbout.stats,
+        });
+      } catch (error) {
+        console.error("Error loading About page content:", error);
+      }
+    };
+
+    fetchAbout();
+  }, []);
+
+  const detailColumns = [
+    about.details.slice(0, 3),
+    about.details.slice(3, 6),
+  ];
+
   return (
     <>
       <section className="about-section">
@@ -20,20 +84,20 @@ function About() {
           whileHover={ready ? { y: -12 } : undefined}
           whileTap={ready ? { y: -12 } : undefined}
         >
-          <h4 className="about-heading">About Me</h4>
+          <h4 className="about-heading">{about.heading}</h4>
           <h1 className="about-title">
-            A Passionate Developer Who <br className="d-none d-md-block" />
-            Loves to Code
+            {about.titleLine1}
+            <br className="d-none d-md-block" />
+            {about.titleLine2}
           </h1>
         </motion.div>
 
         <div className="container my-5">
           <div className="row align-items-stretch gy-5 gy-lg-0">
-            {/* Profile Image */}
-            <div className="col-14 col-lg-5 d-flex">
+            <div className="col-12 col-lg-5 d-flex">
               <div className="image-container w-100">
                 <motion.img
-                  src="/pic.png"
+                  src={about.image}
                   className="profile-image1"
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -42,13 +106,12 @@ function About() {
                   onAnimationComplete={() => setReady(true)}
                   whileHover={ready ? { y: -12 } : undefined}
                   whileTap={ready ? { y: -12 } : undefined}
-                  alt="Dildar Hussain"
+                  alt={about.imageAlt}
                 />
               </div>
             </div>
 
-            {/* About Information */}
-            <div className="col-14 col-lg-7">
+            <div className="col-12 col-lg-7">
               <motion.div
                 className="about-content mb-4"
                 initial={{ opacity: 0, y: 50 }}
@@ -59,76 +122,43 @@ function About() {
                 whileHover={ready ? { y: -12 } : undefined}
                 whileTap={ready ? { y: -12 } : undefined}
               >
-                <h2 className="about-heading">About Me</h2>
+                <h2 className="about-heading">{about.heading}</h2>
 
                 <p className="text-secondary about-text">
-                  I’m Dildar Hussain, a Computer Science graduate from Khwaja
-                  Fareed University of Engineering and IT, where I studied from
-                  2020 to 2024. I’m interested in frontend and software
-                  development, and I enjoy building responsive websites using
-                  JSON, CSS, JavaScript, React, and Bootstrap. I’m always
-                  learning and looking for opportunities to grow as a developer.
+                  {about.description}
                 </p>
 
                 <div className="row gx-3 gy-3 mb-3">
-                  <motion.div
-                    className="col-14 col-md-6"
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8 }}
-                    
-                  >
-                    <ul className="item about-text">
-                      <li>
-                        <span>Name</span>
-                        <p className="text-secondary">Dildar Hussain</p>
-                      </li>
-
-                      <li>
-                        <span>Email</span>
-                        <p>
-                          <Link
-                            className="text-decoration-none text-secondary"
-                            to="/contact"
-                          >
-                            webtect754@gmail.com
-                          </Link>
-                        </p>
-                      </li>
-
-                      <li>
-                        <span>Phone</span>
-                        <p className="text-secondary">+92 326 650403 5</p>
-                      </li>
-                    </ul>
-                  </motion.div>
-
-                  <motion.div
-                    className="col-14 col-md-6"
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8 }}
-                    
-                  >
-                    <ul className="item about-text">
-                      <li>
-                        <span>Address</span>
-                        <p className="text-secondary">Azaan City, Sahiwal</p>
-                      </li>
-
-                      <li>
-                        <span>Degree</span>
-                        <p className="text-secondary">Bachelor's</p>
-                      </li>
-
-                      <li>
-                        <span>Freelance</span>
-                        <p className="text-secondary">Available</p>
-                      </li>
-                    </ul>
-                  </motion.div>
+                  {detailColumns.map((column, columnIndex) => (
+                    <motion.div
+                      className="col-12 col-md-6"
+                      key={columnIndex}
+                      initial={{ opacity: 0, y: 50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.8 }}
+                    >
+                      <ul className="item about-text">
+                        {column.map((detail, detailIndex) => (
+                          <li key={`${detail.label}-${detailIndex}`}>
+                            <span>{detail.label}</span>
+                            <p className="text-secondary">
+                              {detail.label.toLowerCase() === "email" ? (
+                                <Link
+                                  className="text-decoration-none text-secondary"
+                                  to="/contact"
+                                >
+                                  {detail.value}
+                                </Link>
+                              ) : (
+                                detail.value
+                              )}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ))}
                 </div>
 
                 <div className="d-flex justify-content-center justify-content-lg-start">
@@ -137,11 +167,11 @@ function About() {
                     duration="1500ms"
                     onClick={() => {
                       setTimeout(() => {
-                        window.open("/cv.pdf", "_blank");
+                        window.open(about.cvLink, "_blank");
                       }, 750);
                     }}
                   >
-                    Download CV
+                    {about.buttonText}
                   </RippleButton>
                 </div>
               </motion.div>
@@ -153,62 +183,28 @@ function About() {
       {/* Statistics */}
       <div className="container cards">
         <div className="row gy-3 gx-2">
-          <motion.div
-            className="col-6 col-md-4 col-lg-3"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            onAnimationComplete={() => setReady(true)}
-            whileHover={ready ? { y: -14 } : undefined}
-            whileTap={ready ? { y: -12 } : undefined}
-          >
-            <AnimatedCounter target={50} suffix="+" title="Digital Products" />
-          </motion.div>
-
-          <motion.div
-            className="col-6 col-md-4 col-lg-3"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            onAnimationComplete={() => setReady(true)}
-            whileTap={ready ? { y: -12 } : undefined}
-            whileHover={ready ? { y: -14 } : undefined}
-          >
-            <AnimatedCounter target={60} suffix="+" title="Direct Clients" />
-          </motion.div>
-
-          <motion.div
-            className="col-6 col-md-4 col-lg-3"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            onAnimationComplete={() => setReady(true)}
-            whileTap={ready ? { y: -12 } : undefined}
-            whileHover={ready ? { y: -14 } : undefined}
-          >
-            <AnimatedCounter
-              target={100}
-              suffix="+"
-              title="Total Projects"
-              compact={true}
-            />
-          </motion.div>
-
-          <motion.div
-            className="col-6 col-md-4 col-lg-3 mx-md-auto mx-lg-0"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            onAnimationComplete={() => setReady(true)}
-            whileTap={ready ? { y: -12 } : undefined}
-            whileHover={ready ? { y: -14 } : undefined}
-          >
-            <AnimatedCounter target={80} title="Awards Win" suffix="+" />
-          </motion.div>
+          {about.stats.map((stat, index) => (
+            <motion.div
+              className={`col-6 col-md-4 col-lg-3 ${
+                index === 3 ? "mx-md-auto mx-lg-0" : ""
+              }`}
+              key={`${stat.title}-${index}`}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8 }}
+              onAnimationComplete={() => setReady(true)}
+              whileHover={ready ? { y: -14 } : undefined}
+              whileTap={ready ? { y: -12 } : undefined}
+            >
+              <AnimatedCounter
+                target={stat.target}
+                suffix={stat.suffix}
+                title={stat.title}
+                compact={stat.compact}
+              />
+            </motion.div>
+          ))}
         </div>
       </div>
     </>
