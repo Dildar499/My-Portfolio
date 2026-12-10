@@ -53,10 +53,6 @@ app.use(
   })
 );
 
-// Explicitly handle preflight OPTIONS requests
-app.options("*", cors());
-
-app.use(cors({ origin: clientUrls }));
 app.use(express.json({ limit: "1mb" }));
 
 const PORT = process.env.PORT || 5000;
