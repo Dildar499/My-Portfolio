@@ -25,21 +25,21 @@ if (process.env.JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
+
 const app = express();
 
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
   .split(",")
-  .map((origin) => origin.trim().replace(/\/$/, "")) // Removes any trailing slash
+  .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests with no origin (like Postman or curl)
       if (!origin) return callback(null, true);
 
-      // Check if origin matches CLIENT_URL or any of your Vercel preview deployments
-      const isVercelPreview = /^https:\/\/my-portfolio-.*-dildar-hussain\.vercel\.app$/.test(origin);
+      const isVercelPreview =
+        /^https:\/\/my-portfolio-.*-dildar-hussain\.vercel\.app$/.test(origin);
 
       if (allowedOrigins.includes(origin) || isVercelPreview) {
         return callback(null, true);
@@ -53,11 +53,8 @@ app.use(
   })
 );
 
-// Explicitly handle preflight OPTIONS requests
-app.options("*", cors());
-
-app.use(cors({ origin: clientUrls }));
 app.use(express.json({ limit: "1mb" }));
+
 
 const PORT = process.env.PORT || 5000;
 
