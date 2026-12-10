@@ -109,7 +109,7 @@ export const messagesApi = {
 
 export const authApi = {
   login: (email, password) =>
-    request("/api/auth/login", {
+    request("/auth/login", {
       method: "POST",
       body: { email, password },
       auth: false,
